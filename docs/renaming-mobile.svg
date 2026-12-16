@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="464" viewBox="0 0 640 464" role="img" aria-labelledby="title desc">
+<title id="title">Claude Sonnet 5.5 on the same 96 graphs</title>
+<desc id="desc">83 counts were correct before renaming and 60 afterward. 51 stayed right, 32 became wrong, 9 turned right and 4 stayed wrong. Ribbon thickness is proportional to the number of graphs.</desc>
+<defs>
+  <linearGradient id="loss"><stop stop-color="#8cafcd"/><stop offset=".8" stop-color="#ff927e"/></linearGradient>
+  <linearGradient id="gain"><stop stop-color="#ea9a8e"/><stop offset="1" stop-color="#b7e775"/></linearGradient>
+  <style>
+    text{font-family:Helvetica Neue,Helvetica,Arial,sans-serif;fill:#f6f9ff}
+    .label{font-family:SFMono-Regular,Consolas,monospace;font-size:21px;font-weight:600;letter-spacing:1.6px;fill:#b8cae8}
+    .num{font-size:54px;font-weight:700;letter-spacing:-2px}
+    .body{font-size:24px;fill:#bccde8}
+    .legend{font-size:24px;font-weight:600;letter-spacing:-.4px}
+  </style>
+</defs>
+<rect width="640" height="464" rx="18" fill="#0b1834"/>
+<g text-anchor="middle">
+  <text x="159" y="42" class="label">ORIGINAL</text>
+  <text x="159" y="102" class="num">83 / 96</text>
+  <text x="479" y="42" class="label">RENAMED</text>
+  <text x="479" y="102" class="num">60 / 96</text>
+</g>
+<path d="M278 82H361M343 64 361 82 343 100" stroke="#c2ff70" stroke-width="5" fill="none"/>
+<g transform="translate(-240 102)">
+<!-- Each graph occupies 2.5 vertical units. A 12-unit gap separates statuses. -->
+<path d="M274 36H846V163.5H274Z" fill="#365580"/>
+<path d="M274 255.5C504 255.5 616 163.5 846 163.5V186C616 186 504 278 274 278Z" fill="url(#gain)"/>
+<path d="M274 163.5C504 163.5 616 198 846 198V278C616 278 504 243.5 274 243.5Z" fill="url(#loss)" opacity=".96"/>
+<path d="M274 278C504 278 616 278 846 278V288C616 288 504 288 274 288Z" fill="#715a78"/>
+<path d="M274 36V243.5M846 36V186" stroke="#c2ff70" stroke-width="11"/>
+<path d="M274 255.5V288M846 198V288" stroke="#ff907a" stroke-width="11"/>
+<g text-anchor="middle">
+  <text x="560" y="106" class="legend">51 stayed correct</text>
+  <text x="560" y="228" class="legend" style="fill:#0b1834">32 became wrong</text>
+  <text x="404" y="329" class="legend" style="fill:#c2ff70">9 became correct</text>
+  <text x="716" y="329" class="legend" style="fill:#d1bbdb">4 stayed wrong</text>
+</g>
+<path d="M364 260V301" stroke="#c2ff70" stroke-width="1.6"/>
+<circle cx="364" cy="260" r="4" fill="#c2ff70"/>
+<path d="M716 283V301" stroke="#d1bbdb" stroke-width="1.6"/>
+<circle cx="716" cy="283" r="4" fill="#d1bbdb"/>
+</g>
+</svg>
