@@ -1,8 +1,8 @@
-[![MisGraph — Can an LLM track a changing graph?](docs/misgraph.svg)](https://anormalm.com/misgraph/)
+[![MisGraph — Can an LLM track a changing graph?](docs/misgraph.svg)](https://misgraph.anormalm.com/)
 
 <p align="center">
-  <a href="https://anormalm.com/misgraph/"><strong>Website</strong></a> &nbsp;·&nbsp;
-  <a href="https://anormalm.com/misgraph/#hard-v1">Leaderboard</a> &nbsp;·&nbsp;
+  <a href="https://misgraph.anormalm.com/"><strong>Website</strong></a> &nbsp;·&nbsp;
+  <a href="https://misgraph.anormalm.com/#leaderboard">Leaderboard</a> &nbsp;·&nbsp;
   <a href="https://aclanthology.org/2026.groundlm-1.23/">Paper</a> &nbsp;·&nbsp;
   <a href="https://github.com/Anormalm/misgraph/releases/download/v0.2.0/misgraph-explorer.html"><strong>Download&nbsp;explorer&nbsp;↓</strong></a> &nbsp;·&nbsp;
   <a href="docs/evaluation.md">Evaluate&nbsp;a&nbsp;model</a>
@@ -12,14 +12,14 @@
 
 Claude Sonnet 5.5 counted triangles on 96 graphs. Every edge stayed in place. With new vertex names, **32 correct answers became wrong** and 9 wrong answers became correct.
 
-<a href="https://anormalm.com/misgraph/triangle.html">
+<a href="https://misgraph.anormalm.com/triangle.html">
   <picture>
     <source media="(max-width: 600px)" srcset="docs/renaming-mobile.svg">
     <img width="100%" src="docs/renaming.svg" alt="Original labels gave 83 correct counts. Renamed labels gave 60. Of 96 pairs, 51 stayed correct, 32 became wrong, 9 became correct and 4 stayed wrong.">
   </picture>
 </a>
 
-Accuracy fell from **86.5% to 62.5%** on the first paired comparison. All 576 responses across the full study finished within the token limit. [Study and data](https://anormalm.com/misgraph/triangle.html)
+Accuracy fell from **86.5% to 62.5%** on the first paired comparison. All 576 responses across the full study finished within the token limit. [Study and data](https://misgraph.anormalm.com/triangle.html)
 
 ## Would you let this answer update a database?
 
