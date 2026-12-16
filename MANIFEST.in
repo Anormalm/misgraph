@@ -1,0 +1,4 @@
+include CITATION.cff LICENSE LICENSE-DATA
+recursive-include docs *.md *.json
+recursive-include examples *.py
+recursive-include tests *.py

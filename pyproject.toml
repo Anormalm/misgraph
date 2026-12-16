@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "misgraph"
+version = "0.1.0"
+description = "Evaluate triangle change tracking under degree-preserving graph edits and relabeling."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{name = "Lifan Hu"}]
+license = "MIT AND CC-BY-4.0"
+license-files = ["LICENSE", "LICENSE-DATA"]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/Anormalm/misgraph"
+
+[project.scripts]
+misgraph = "misgraph.__main__:main"
+
+[tool.setuptools]
+packages = ["misgraph"]
+
+[tool.setuptools.package-data]
+misgraph = ["data/*.jsonl", "manifest.json", "data/README.md"]
+
+[tool.ruff]
+line-length = 100

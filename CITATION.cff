@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this version when reporting results on MisGraph Triangle Updates."
+title: "MisGraph Triangle Updates"
+type: software
+authors:
+  - family-names: Hu
+    given-names: Lifan
+version: "0.1.0"
+repository-code: "https://github.com/Anormalm/misgraph"
+license:
+  - MIT
+  - CC-BY-4.0

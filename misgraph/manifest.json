@@ -1,0 +1,12 @@
+{
+  "name": "MisGraph Triangle Updates",
+  "version": "0.1.0",
+  "primary": "unhinted test graph pass on both labelings",
+  "seed": 92831761,
+  "sha256": {
+    "data/test-keys.jsonl": "f1aa58ca4fb302d1822adcf8ba04132b833be78d904075233acc01257931769e",
+    "data/test.jsonl": "b01107cdd4f42e7a457cf31265807e1c3810ad078923e40c73727c5cf83ed82b",
+    "data/validation-keys.jsonl": "71bb2bc013d283b94ee8c43f7c6f6e5a66e95bab4e3db6d13f7f7bd3cd884d24",
+    "data/validation.jsonl": "e79f357c7054de96a63dae926c55f44b5aaf3127dede0ff047f8dcf27c2be960"
+  }
+}
