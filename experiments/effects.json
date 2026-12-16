@@ -1,0 +1,452 @@
+[
+  {
+    "split": "validation",
+    "method": "zero",
+    "condition": "all",
+    "graphs": 72,
+    "count": 24,
+    "exact": 0,
+    "count_only": 24
+  },
+  {
+    "split": "validation",
+    "method": "zero",
+    "condition": "matching",
+    "graphs": 60,
+    "count": 20,
+    "exact": 0,
+    "count_only": 20
+  },
+  {
+    "split": "validation",
+    "method": "zero",
+    "condition": "overlap",
+    "graphs": 12,
+    "count": 4,
+    "exact": 0,
+    "count_only": 4
+  },
+  {
+    "split": "validation",
+    "method": "zero",
+    "condition": "zero",
+    "graphs": 24,
+    "count": 24,
+    "exact": 0,
+    "count_only": 24
+  },
+  {
+    "split": "validation",
+    "method": "zero",
+    "condition": "nonzero",
+    "graphs": 48,
+    "count": 0,
+    "exact": 0,
+    "count_only": 0
+  },
+  {
+    "split": "validation",
+    "method": "first",
+    "condition": "all",
+    "graphs": 72,
+    "count": 18,
+    "exact": 2,
+    "count_only": 16
+  },
+  {
+    "split": "validation",
+    "method": "first",
+    "condition": "matching",
+    "graphs": 60,
+    "count": 17,
+    "exact": 2,
+    "count_only": 15
+  },
+  {
+    "split": "validation",
+    "method": "first",
+    "condition": "overlap",
+    "graphs": 12,
+    "count": 1,
+    "exact": 0,
+    "count_only": 1
+  },
+  {
+    "split": "validation",
+    "method": "first",
+    "condition": "zero",
+    "graphs": 24,
+    "count": 11,
+    "exact": 0,
+    "count_only": 11
+  },
+  {
+    "split": "validation",
+    "method": "first",
+    "condition": "nonzero",
+    "graphs": 48,
+    "count": 7,
+    "exact": 2,
+    "count_only": 5
+  },
+  {
+    "split": "validation",
+    "method": "stale",
+    "condition": "all",
+    "graphs": 72,
+    "count": 19,
+    "exact": 19,
+    "count_only": 0
+  },
+  {
+    "split": "validation",
+    "method": "stale",
+    "condition": "matching",
+    "graphs": 60,
+    "count": 19,
+    "exact": 19,
+    "count_only": 0
+  },
+  {
+    "split": "validation",
+    "method": "stale",
+    "condition": "overlap",
+    "graphs": 12,
+    "count": 0,
+    "exact": 0,
+    "count_only": 0
+  },
+  {
+    "split": "validation",
+    "method": "stale",
+    "condition": "zero",
+    "graphs": 24,
+    "count": 6,
+    "exact": 6,
+    "count_only": 0
+  },
+  {
+    "split": "validation",
+    "method": "stale",
+    "condition": "nonzero",
+    "graphs": 48,
+    "count": 13,
+    "exact": 13,
+    "count_only": 0
+  },
+  {
+    "split": "validation",
+    "method": "intermediate",
+    "condition": "all",
+    "graphs": 72,
+    "count": 60,
+    "exact": 60,
+    "count_only": 0
+  },
+  {
+    "split": "validation",
+    "method": "intermediate",
+    "condition": "matching",
+    "graphs": 60,
+    "count": 60,
+    "exact": 60,
+    "count_only": 0
+  },
+  {
+    "split": "validation",
+    "method": "intermediate",
+    "condition": "overlap",
+    "graphs": 12,
+    "count": 0,
+    "exact": 0,
+    "count_only": 0
+  },
+  {
+    "split": "validation",
+    "method": "intermediate",
+    "condition": "zero",
+    "graphs": 24,
+    "count": 20,
+    "exact": 20,
+    "count_only": 0
+  },
+  {
+    "split": "validation",
+    "method": "intermediate",
+    "condition": "nonzero",
+    "graphs": 48,
+    "count": 40,
+    "exact": 40,
+    "count_only": 0
+  },
+  {
+    "split": "validation",
+    "method": "oracle",
+    "condition": "all",
+    "graphs": 72,
+    "count": 72,
+    "exact": 72,
+    "count_only": 0
+  },
+  {
+    "split": "validation",
+    "method": "oracle",
+    "condition": "matching",
+    "graphs": 60,
+    "count": 60,
+    "exact": 60,
+    "count_only": 0
+  },
+  {
+    "split": "validation",
+    "method": "oracle",
+    "condition": "overlap",
+    "graphs": 12,
+    "count": 12,
+    "exact": 12,
+    "count_only": 0
+  },
+  {
+    "split": "validation",
+    "method": "oracle",
+    "condition": "zero",
+    "graphs": 24,
+    "count": 24,
+    "exact": 24,
+    "count_only": 0
+  },
+  {
+    "split": "validation",
+    "method": "oracle",
+    "condition": "nonzero",
+    "graphs": 48,
+    "count": 48,
+    "exact": 48,
+    "count_only": 0
+  },
+  {
+    "split": "test",
+    "method": "zero",
+    "condition": "all",
+    "graphs": 288,
+    "count": 96,
+    "exact": 0,
+    "count_only": 96
+  },
+  {
+    "split": "test",
+    "method": "zero",
+    "condition": "matching",
+    "graphs": 240,
+    "count": 80,
+    "exact": 0,
+    "count_only": 80
+  },
+  {
+    "split": "test",
+    "method": "zero",
+    "condition": "overlap",
+    "graphs": 48,
+    "count": 16,
+    "exact": 0,
+    "count_only": 16
+  },
+  {
+    "split": "test",
+    "method": "zero",
+    "condition": "zero",
+    "graphs": 96,
+    "count": 96,
+    "exact": 0,
+    "count_only": 96
+  },
+  {
+    "split": "test",
+    "method": "zero",
+    "condition": "nonzero",
+    "graphs": 192,
+    "count": 0,
+    "exact": 0,
+    "count_only": 0
+  },
+  {
+    "split": "test",
+    "method": "first",
+    "condition": "all",
+    "graphs": 288,
+    "count": 58,
+    "exact": 10,
+    "count_only": 48
+  },
+  {
+    "split": "test",
+    "method": "first",
+    "condition": "matching",
+    "graphs": 240,
+    "count": 52,
+    "exact": 10,
+    "count_only": 42
+  },
+  {
+    "split": "test",
+    "method": "first",
+    "condition": "overlap",
+    "graphs": 48,
+    "count": 6,
+    "exact": 0,
+    "count_only": 6
+  },
+  {
+    "split": "test",
+    "method": "first",
+    "condition": "zero",
+    "graphs": 96,
+    "count": 34,
+    "exact": 6,
+    "count_only": 28
+  },
+  {
+    "split": "test",
+    "method": "first",
+    "condition": "nonzero",
+    "graphs": 192,
+    "count": 24,
+    "exact": 4,
+    "count_only": 20
+  },
+  {
+    "split": "test",
+    "method": "stale",
+    "condition": "all",
+    "graphs": 288,
+    "count": 67,
+    "exact": 65,
+    "count_only": 2
+  },
+  {
+    "split": "test",
+    "method": "stale",
+    "condition": "matching",
+    "graphs": 240,
+    "count": 65,
+    "exact": 65,
+    "count_only": 0
+  },
+  {
+    "split": "test",
+    "method": "stale",
+    "condition": "overlap",
+    "graphs": 48,
+    "count": 2,
+    "exact": 0,
+    "count_only": 2
+  },
+  {
+    "split": "test",
+    "method": "stale",
+    "condition": "zero",
+    "graphs": 96,
+    "count": 23,
+    "exact": 21,
+    "count_only": 2
+  },
+  {
+    "split": "test",
+    "method": "stale",
+    "condition": "nonzero",
+    "graphs": 192,
+    "count": 44,
+    "exact": 44,
+    "count_only": 0
+  },
+  {
+    "split": "test",
+    "method": "intermediate",
+    "condition": "all",
+    "graphs": 288,
+    "count": 240,
+    "exact": 240,
+    "count_only": 0
+  },
+  {
+    "split": "test",
+    "method": "intermediate",
+    "condition": "matching",
+    "graphs": 240,
+    "count": 240,
+    "exact": 240,
+    "count_only": 0
+  },
+  {
+    "split": "test",
+    "method": "intermediate",
+    "condition": "overlap",
+    "graphs": 48,
+    "count": 0,
+    "exact": 0,
+    "count_only": 0
+  },
+  {
+    "split": "test",
+    "method": "intermediate",
+    "condition": "zero",
+    "graphs": 96,
+    "count": 80,
+    "exact": 80,
+    "count_only": 0
+  },
+  {
+    "split": "test",
+    "method": "intermediate",
+    "condition": "nonzero",
+    "graphs": 192,
+    "count": 160,
+    "exact": 160,
+    "count_only": 0
+  },
+  {
+    "split": "test",
+    "method": "oracle",
+    "condition": "all",
+    "graphs": 288,
+    "count": 288,
+    "exact": 288,
+    "count_only": 0
+  },
+  {
+    "split": "test",
+    "method": "oracle",
+    "condition": "matching",
+    "graphs": 240,
+    "count": 240,
+    "exact": 240,
+    "count_only": 0
+  },
+  {
+    "split": "test",
+    "method": "oracle",
+    "condition": "overlap",
+    "graphs": 48,
+    "count": 48,
+    "exact": 48,
+    "count_only": 0
+  },
+  {
+    "split": "test",
+    "method": "oracle",
+    "condition": "zero",
+    "graphs": 96,
+    "count": 96,
+    "exact": 96,
+    "count_only": 0
+  },
+  {
+    "split": "test",
+    "method": "oracle",
+    "condition": "nonzero",
+    "graphs": 192,
+    "count": 192,
+    "exact": 192,
+    "count_only": 0
+  }
+]

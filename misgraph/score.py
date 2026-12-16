@@ -196,7 +196,11 @@ def main(argv=None):
         parser.error(str(exc))
     families = family_scores(rows)
     report = dict(
-        version=__version__, split=args.split, track=args.track, **summary(rows, families)
+        version=__version__,
+        benchmark_version="0.1.0",
+        split=args.split,
+        track=args.track,
+        **summary(rows, families),
     )
     if args.compare:
         report["paired_graph_exact_difference"] = estimate(

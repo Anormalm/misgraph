@@ -86,7 +86,7 @@ class IntegrationTests(unittest.TestCase):
 
     def test_all_frozen_references(self):
         references = json.loads((ROOT / "docs/reference-results.json").read_text())
-        self.assertEqual(len(references), 12)
+        self.assertEqual(len(references), 20)
         with tempfile.TemporaryDirectory() as directory:
             predictions = Path(directory) / "predictions.jsonl"
             for ref in references:

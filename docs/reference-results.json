@@ -1,7 +1,8 @@
 [
   {
     "method": "zero",
-    "version": "0.1.0",
+    "version": "0.2.0",
+    "benchmark_version": "0.1.0",
     "split": "validation",
     "track": "unhinted",
     "graph_exact": {
@@ -179,7 +180,8 @@
   },
   {
     "method": "first",
-    "version": "0.1.0",
+    "version": "0.2.0",
+    "benchmark_version": "0.1.0",
     "split": "validation",
     "track": "unhinted",
     "graph_exact": {
@@ -356,8 +358,367 @@
     ]
   },
   {
+    "method": "stale",
+    "version": "0.2.0",
+    "benchmark_version": "0.1.0",
+    "split": "validation",
+    "track": "unhinted",
+    "graph_exact": {
+      "rate": 0.2638888888888889,
+      "bootstrap_95": [
+        0.19444444444444445,
+        0.3194444444444444
+      ],
+      "families": 72
+    },
+    "valid_pairs": 72,
+    "agreeing_pairs": 72,
+    "agreeing_wrong_pairs": 53,
+    "valid_count_right_sets_wrong": 0,
+    "graph_passes": 19,
+    "prompts": 144,
+    "submitted": 144,
+    "joint_correct": 38,
+    "count_correct": 38,
+    "count_right_sets_wrong": 0,
+    "valid": 144,
+    "cutoffs": 0,
+    "errors": 0,
+    "witness_micro_f1": 0.8886902101028162,
+    "gained_missing": 40,
+    "lost_missing": 0,
+    "gained_extra": 458,
+    "lost_extra": 0,
+    "by_cell": [
+      {
+        "n": 24,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 2,
+        "families": 4
+      },
+      {
+        "n": 24,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 1,
+        "families": 4
+      },
+      {
+        "n": 24,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 2,
+        "families": 4
+      },
+      {
+        "n": 24,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 0,
+        "families": 4
+      },
+      {
+        "n": 24,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 0,
+        "families": 4
+      },
+      {
+        "n": 24,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 0,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 3,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 0,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 1,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 2,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "overlap",
+        "sign": -1,
+        "graph_passes": 0,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "overlap",
+        "sign": 0,
+        "graph_passes": 0,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "overlap",
+        "sign": 1,
+        "graph_passes": 0,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 40,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 0,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 40,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 0,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 40,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 0,
+        "families": 4
+      }
+    ]
+  },
+  {
+    "method": "intermediate",
+    "version": "0.2.0",
+    "benchmark_version": "0.1.0",
+    "split": "validation",
+    "track": "unhinted",
+    "graph_exact": {
+      "rate": 0.8333333333333334,
+      "bootstrap_95": [
+        0.8333333333333334,
+        0.8333333333333334
+      ],
+      "families": 72
+    },
+    "valid_pairs": 72,
+    "agreeing_pairs": 72,
+    "agreeing_wrong_pairs": 12,
+    "valid_count_right_sets_wrong": 0,
+    "graph_passes": 60,
+    "prompts": 144,
+    "submitted": 144,
+    "joint_correct": 120,
+    "count_correct": 120,
+    "count_right_sets_wrong": 0,
+    "valid": 144,
+    "cutoffs": 0,
+    "errors": 0,
+    "witness_micro_f1": 0.9900398406374502,
+    "gained_missing": 40,
+    "lost_missing": 0,
+    "gained_extra": 0,
+    "lost_extra": 0,
+    "by_cell": [
+      {
+        "n": 24,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 24,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 24,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 24,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 24,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 24,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "overlap",
+        "sign": -1,
+        "graph_passes": 0,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "overlap",
+        "sign": 0,
+        "graph_passes": 0,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "overlap",
+        "sign": 1,
+        "graph_passes": 0,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 40,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 40,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 40,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 4,
+        "families": 4
+      }
+    ]
+  },
+  {
     "method": "oracle",
-    "version": "0.1.0",
+    "version": "0.2.0",
+    "benchmark_version": "0.1.0",
     "split": "validation",
     "track": "unhinted",
     "graph_exact": {
@@ -535,7 +896,8 @@
   },
   {
     "method": "zero",
-    "version": "0.1.0",
+    "version": "0.2.0",
+    "benchmark_version": "0.1.0",
     "split": "validation",
     "track": "hinted",
     "graph_exact": {
@@ -713,7 +1075,8 @@
   },
   {
     "method": "first",
-    "version": "0.1.0",
+    "version": "0.2.0",
+    "benchmark_version": "0.1.0",
     "split": "validation",
     "track": "hinted",
     "graph_exact": {
@@ -890,8 +1253,367 @@
     ]
   },
   {
+    "method": "stale",
+    "version": "0.2.0",
+    "benchmark_version": "0.1.0",
+    "split": "validation",
+    "track": "hinted",
+    "graph_exact": {
+      "rate": 0.2638888888888889,
+      "bootstrap_95": [
+        0.20833333333333334,
+        0.3333333333333333
+      ],
+      "families": 72
+    },
+    "valid_pairs": 72,
+    "agreeing_pairs": 72,
+    "agreeing_wrong_pairs": 53,
+    "valid_count_right_sets_wrong": 0,
+    "graph_passes": 19,
+    "prompts": 144,
+    "submitted": 144,
+    "joint_correct": 38,
+    "count_correct": 38,
+    "count_right_sets_wrong": 0,
+    "valid": 144,
+    "cutoffs": 0,
+    "errors": 0,
+    "witness_micro_f1": 0.8886902101028162,
+    "gained_missing": 40,
+    "lost_missing": 0,
+    "gained_extra": 458,
+    "lost_extra": 0,
+    "by_cell": [
+      {
+        "n": 24,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 2,
+        "families": 4
+      },
+      {
+        "n": 24,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 1,
+        "families": 4
+      },
+      {
+        "n": 24,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 2,
+        "families": 4
+      },
+      {
+        "n": 24,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 0,
+        "families": 4
+      },
+      {
+        "n": 24,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 0,
+        "families": 4
+      },
+      {
+        "n": 24,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 0,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 3,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 0,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 1,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 2,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "overlap",
+        "sign": -1,
+        "graph_passes": 0,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "overlap",
+        "sign": 0,
+        "graph_passes": 0,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "overlap",
+        "sign": 1,
+        "graph_passes": 0,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 40,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 0,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 40,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 0,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 40,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 0,
+        "families": 4
+      }
+    ]
+  },
+  {
+    "method": "intermediate",
+    "version": "0.2.0",
+    "benchmark_version": "0.1.0",
+    "split": "validation",
+    "track": "hinted",
+    "graph_exact": {
+      "rate": 0.8333333333333334,
+      "bootstrap_95": [
+        0.8333333333333334,
+        0.8333333333333334
+      ],
+      "families": 72
+    },
+    "valid_pairs": 72,
+    "agreeing_pairs": 72,
+    "agreeing_wrong_pairs": 12,
+    "valid_count_right_sets_wrong": 0,
+    "graph_passes": 60,
+    "prompts": 144,
+    "submitted": 144,
+    "joint_correct": 120,
+    "count_correct": 120,
+    "count_right_sets_wrong": 0,
+    "valid": 144,
+    "cutoffs": 0,
+    "errors": 0,
+    "witness_micro_f1": 0.9900398406374502,
+    "gained_missing": 40,
+    "lost_missing": 0,
+    "gained_extra": 0,
+    "lost_extra": 0,
+    "by_cell": [
+      {
+        "n": 24,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 24,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 24,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 24,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 24,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 24,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "overlap",
+        "sign": -1,
+        "graph_passes": 0,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "overlap",
+        "sign": 0,
+        "graph_passes": 0,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "overlap",
+        "sign": 1,
+        "graph_passes": 0,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 40,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 40,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 4,
+        "families": 4
+      },
+      {
+        "n": 48,
+        "endpoints": 40,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 4,
+        "families": 4
+      }
+    ]
+  },
+  {
     "method": "oracle",
-    "version": "0.1.0",
+    "version": "0.2.0",
+    "benchmark_version": "0.1.0",
     "split": "validation",
     "track": "hinted",
     "graph_exact": {
@@ -1069,7 +1791,8 @@
   },
   {
     "method": "zero",
-    "version": "0.1.0",
+    "version": "0.2.0",
+    "benchmark_version": "0.1.0",
     "split": "test",
     "track": "unhinted",
     "graph_exact": {
@@ -1247,7 +1970,8 @@
   },
   {
     "method": "first",
-    "version": "0.1.0",
+    "version": "0.2.0",
+    "benchmark_version": "0.1.0",
     "split": "test",
     "track": "unhinted",
     "graph_exact": {
@@ -1424,8 +2148,367 @@
     ]
   },
   {
+    "method": "stale",
+    "version": "0.2.0",
+    "benchmark_version": "0.1.0",
+    "split": "test",
+    "track": "unhinted",
+    "graph_exact": {
+      "rate": 0.22569444444444445,
+      "bootstrap_95": [
+        0.1909722222222222,
+        0.2604166666666667
+      ],
+      "families": 288
+    },
+    "valid_pairs": 288,
+    "agreeing_pairs": 288,
+    "agreeing_wrong_pairs": 223,
+    "valid_count_right_sets_wrong": 4,
+    "graph_passes": 65,
+    "prompts": 576,
+    "submitted": 576,
+    "joint_correct": 130,
+    "count_correct": 134,
+    "count_right_sets_wrong": 4,
+    "valid": 576,
+    "cutoffs": 0,
+    "errors": 0,
+    "witness_micro_f1": 0.8773498395231545,
+    "gained_missing": 180,
+    "lost_missing": 0,
+    "gained_extra": 1960,
+    "lost_extra": 0,
+    "by_cell": [
+      {
+        "n": 24,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 8,
+        "families": 16
+      },
+      {
+        "n": 24,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 7,
+        "families": 16
+      },
+      {
+        "n": 24,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 8,
+        "families": 16
+      },
+      {
+        "n": 24,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 1,
+        "families": 16
+      },
+      {
+        "n": 24,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 0,
+        "families": 16
+      },
+      {
+        "n": 24,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 1,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 10,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 12,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 12,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 3,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 2,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 1,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "overlap",
+        "sign": -1,
+        "graph_passes": 0,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "overlap",
+        "sign": 0,
+        "graph_passes": 0,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "overlap",
+        "sign": 1,
+        "graph_passes": 0,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 40,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 0,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 40,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 0,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 40,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 0,
+        "families": 16
+      }
+    ]
+  },
+  {
+    "method": "intermediate",
+    "version": "0.2.0",
+    "benchmark_version": "0.1.0",
+    "split": "test",
+    "track": "unhinted",
+    "graph_exact": {
+      "rate": 0.8333333333333334,
+      "bootstrap_95": [
+        0.8333333333333334,
+        0.8333333333333334
+      ],
+      "families": 288
+    },
+    "valid_pairs": 288,
+    "agreeing_pairs": 288,
+    "agreeing_wrong_pairs": 48,
+    "valid_count_right_sets_wrong": 0,
+    "graph_passes": 240,
+    "prompts": 576,
+    "submitted": 576,
+    "joint_correct": 480,
+    "count_correct": 480,
+    "count_right_sets_wrong": 0,
+    "valid": 576,
+    "cutoffs": 0,
+    "errors": 0,
+    "witness_micro_f1": 0.9883780991735537,
+    "gained_missing": 180,
+    "lost_missing": 0,
+    "gained_extra": 0,
+    "lost_extra": 0,
+    "by_cell": [
+      {
+        "n": 24,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 16,
+        "families": 16
+      },
+      {
+        "n": 24,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 16,
+        "families": 16
+      },
+      {
+        "n": 24,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 16,
+        "families": 16
+      },
+      {
+        "n": 24,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 16,
+        "families": 16
+      },
+      {
+        "n": 24,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 16,
+        "families": 16
+      },
+      {
+        "n": 24,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 16,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 16,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 16,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 16,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 16,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 16,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 16,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "overlap",
+        "sign": -1,
+        "graph_passes": 0,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "overlap",
+        "sign": 0,
+        "graph_passes": 0,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "overlap",
+        "sign": 1,
+        "graph_passes": 0,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 40,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 16,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 40,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 16,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 40,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 16,
+        "families": 16
+      }
+    ]
+  },
+  {
     "method": "oracle",
-    "version": "0.1.0",
+    "version": "0.2.0",
+    "benchmark_version": "0.1.0",
     "split": "test",
     "track": "unhinted",
     "graph_exact": {
@@ -1603,7 +2686,8 @@
   },
   {
     "method": "zero",
-    "version": "0.1.0",
+    "version": "0.2.0",
+    "benchmark_version": "0.1.0",
     "split": "test",
     "track": "hinted",
     "graph_exact": {
@@ -1781,7 +2865,8 @@
   },
   {
     "method": "first",
-    "version": "0.1.0",
+    "version": "0.2.0",
+    "benchmark_version": "0.1.0",
     "split": "test",
     "track": "hinted",
     "graph_exact": {
@@ -1958,8 +3043,367 @@
     ]
   },
   {
+    "method": "stale",
+    "version": "0.2.0",
+    "benchmark_version": "0.1.0",
+    "split": "test",
+    "track": "hinted",
+    "graph_exact": {
+      "rate": 0.22569444444444445,
+      "bootstrap_95": [
+        0.1909722222222222,
+        0.2638888888888889
+      ],
+      "families": 288
+    },
+    "valid_pairs": 288,
+    "agreeing_pairs": 288,
+    "agreeing_wrong_pairs": 223,
+    "valid_count_right_sets_wrong": 4,
+    "graph_passes": 65,
+    "prompts": 576,
+    "submitted": 576,
+    "joint_correct": 130,
+    "count_correct": 134,
+    "count_right_sets_wrong": 4,
+    "valid": 576,
+    "cutoffs": 0,
+    "errors": 0,
+    "witness_micro_f1": 0.8773498395231545,
+    "gained_missing": 180,
+    "lost_missing": 0,
+    "gained_extra": 1960,
+    "lost_extra": 0,
+    "by_cell": [
+      {
+        "n": 24,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 8,
+        "families": 16
+      },
+      {
+        "n": 24,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 7,
+        "families": 16
+      },
+      {
+        "n": 24,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 8,
+        "families": 16
+      },
+      {
+        "n": 24,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 1,
+        "families": 16
+      },
+      {
+        "n": 24,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 0,
+        "families": 16
+      },
+      {
+        "n": 24,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 1,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 10,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 12,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 12,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 3,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 2,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 1,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "overlap",
+        "sign": -1,
+        "graph_passes": 0,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "overlap",
+        "sign": 0,
+        "graph_passes": 0,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "overlap",
+        "sign": 1,
+        "graph_passes": 0,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 40,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 0,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 40,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 0,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 40,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 0,
+        "families": 16
+      }
+    ]
+  },
+  {
+    "method": "intermediate",
+    "version": "0.2.0",
+    "benchmark_version": "0.1.0",
+    "split": "test",
+    "track": "hinted",
+    "graph_exact": {
+      "rate": 0.8333333333333334,
+      "bootstrap_95": [
+        0.8333333333333334,
+        0.8333333333333334
+      ],
+      "families": 288
+    },
+    "valid_pairs": 288,
+    "agreeing_pairs": 288,
+    "agreeing_wrong_pairs": 48,
+    "valid_count_right_sets_wrong": 0,
+    "graph_passes": 240,
+    "prompts": 576,
+    "submitted": 576,
+    "joint_correct": 480,
+    "count_correct": 480,
+    "count_right_sets_wrong": 0,
+    "valid": 576,
+    "cutoffs": 0,
+    "errors": 0,
+    "witness_micro_f1": 0.9883780991735537,
+    "gained_missing": 180,
+    "lost_missing": 0,
+    "gained_extra": 0,
+    "lost_extra": 0,
+    "by_cell": [
+      {
+        "n": 24,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 16,
+        "families": 16
+      },
+      {
+        "n": 24,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 16,
+        "families": 16
+      },
+      {
+        "n": 24,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 16,
+        "families": 16
+      },
+      {
+        "n": 24,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 16,
+        "families": 16
+      },
+      {
+        "n": 24,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 16,
+        "families": 16
+      },
+      {
+        "n": 24,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 16,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 16,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 16,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 4,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 16,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 16,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 16,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 16,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "overlap",
+        "sign": -1,
+        "graph_passes": 0,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "overlap",
+        "sign": 0,
+        "graph_passes": 0,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 16,
+        "regime": "overlap",
+        "sign": 1,
+        "graph_passes": 0,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 40,
+        "regime": "matching",
+        "sign": -1,
+        "graph_passes": 16,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 40,
+        "regime": "matching",
+        "sign": 0,
+        "graph_passes": 16,
+        "families": 16
+      },
+      {
+        "n": 48,
+        "endpoints": 40,
+        "regime": "matching",
+        "sign": 1,
+        "graph_passes": 16,
+        "families": 16
+      }
+    ]
+  },
+  {
     "method": "oracle",
-    "version": "0.1.0",
+    "version": "0.2.0",
+    "benchmark_version": "0.1.0",
     "split": "test",
     "track": "hinted",
     "graph_exact": {

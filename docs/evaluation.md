@@ -48,4 +48,8 @@ The paired difference is the first model's graph pass rate minus the second's. T
 
 Give the benchmark version, split, track, passes and denominator, bootstrap interval, count accuracy, valid outputs, cutoffs, errors and missing predictions. Include the number of valid pairs when reporting agreement. Include the model snapshot, backend, precision, chat template, system message, decoding settings, reasoning budget, seed if available, evaluation date and prior exposure to the fixtures. Keep any repeated samples separate from the primary run.
 
-Run `make check` from the repository root to reproduce all reference scores and verify the data. The equivalent commands are `python3 -m unittest discover -s tests -v` and `python3 -m misgraph verify`.
+Run `make check` from the repository root to reproduce all reference scores and verify the data. The equivalent commands are `python3 -m unittest discover -s tests -v`, `python3 -m misgraph verify` and `python3 -m experiments.reproduce`.
+
+## 5. Inspect a failure
+
+Run `python3 -m misgraph explore validation.html` to generate an offline, answer-bearing view of the validation set. Use `--split both` to include the test set. The explorer shows unhinted prompts. The source checkout also supports `python3 -m experiments.gallery gallery.html` for the archived model cases alongside the frozen data. Use a fresh filename for each export.

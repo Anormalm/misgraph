@@ -2,7 +2,7 @@
 
 ## Task and example
 
-The input gives every adjacency list of a finite, simple, undirected graph, a set of existing edges to delete, and a disjoint set of absent edges to add. Apply the entire update before comparing graphs. A triangle is an unordered set of three distinct vertices connected by all three edges. Capitalization distinguishes vertices. For original and final triangle sets T and T′, the required outputs are:
+The input gives every adjacency list of a finite, simple, undirected graph, a set of existing edges to delete, and a disjoint set of absent edges to add. Apply the entire update before comparing graphs. A triangle is an unordered set of three distinct vertices connected by all three edges. Capitalization distinguishes vertices. For original and final triangle sets T and T′, the required outputs are listed below.
 
 | JSON key | Required value |
 | --- | --- |
@@ -10,7 +10,7 @@ The input gives every adjacency list of a finite, simple, undirected graph, a se
 | `gained` | Every triangle in T′ ∖ T, once |
 | `lost` | Every triangle in T ∖ T′, once |
 
-For a small worked example, take edges AB, CD, AE, BE, AF and CF. Delete AB and CD and add AC and BD. Removing AB destroys ABE. Adding AC closes ACF. The same number of triangles exists in both graphs, but their identities change. The complete answer is:
+For a small worked example, take edges AB, CD, AE, BE, AF and CF. Delete AB and CD and add AC and BD. Removing AB destroys ABE. Adding AC closes ACF. The same number of triangles exists in both graphs, but their identities change. Here is the complete answer.
 
 ```json
 {"answer":0,"gained":[["A","C","F"]],"lost":[["A","B","E"]]}

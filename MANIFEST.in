@@ -2,3 +2,6 @@ include CITATION.cff LICENSE LICENSE-DATA
 recursive-include docs *.md *.json
 recursive-include examples *.py
 recursive-include tests *.py
+include Makefile
+recursive-include experiments *.py *.json *.jsonl *.md
+recursive-include docs *.svg

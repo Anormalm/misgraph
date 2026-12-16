@@ -1,0 +1,134 @@
+[
+  {
+    "model": "astra",
+    "condition": "hint",
+    "subset": "all",
+    "edits": 16,
+    "count": 16,
+    "exact_sets": 16,
+    "valid": 16,
+    "joint": 16,
+    "cutoff": 0
+  },
+  {
+    "model": "astra",
+    "condition": "hint",
+    "subset": "replacements",
+    "edits": 6,
+    "count": 6,
+    "exact_sets": 6,
+    "valid": 6,
+    "joint": 6,
+    "cutoff": 0
+  },
+  {
+    "model": "astra",
+    "condition": "neutral",
+    "subset": "all",
+    "edits": 16,
+    "count": 16,
+    "exact_sets": 16,
+    "valid": 16,
+    "joint": 16,
+    "cutoff": 0
+  },
+  {
+    "model": "astra",
+    "condition": "neutral",
+    "subset": "replacements",
+    "edits": 6,
+    "count": 6,
+    "exact_sets": 6,
+    "valid": 6,
+    "joint": 6,
+    "cutoff": 0
+  },
+  {
+    "model": "g1",
+    "condition": "hint",
+    "subset": "all",
+    "edits": 16,
+    "count": 7,
+    "exact_sets": 2,
+    "valid": 16,
+    "joint": 2,
+    "cutoff": 0
+  },
+  {
+    "model": "g1",
+    "condition": "hint",
+    "subset": "replacements",
+    "edits": 6,
+    "count": 5,
+    "exact_sets": 0,
+    "valid": 6,
+    "joint": 0,
+    "cutoff": 0
+  },
+  {
+    "model": "g1",
+    "condition": "neutral",
+    "subset": "all",
+    "edits": 16,
+    "count": 4,
+    "exact_sets": 0,
+    "valid": 10,
+    "joint": 0,
+    "cutoff": 1
+  },
+  {
+    "model": "g1",
+    "condition": "neutral",
+    "subset": "replacements",
+    "edits": 6,
+    "count": 4,
+    "exact_sets": 0,
+    "valid": 4,
+    "joint": 0,
+    "cutoff": 1
+  },
+  {
+    "model": "q4",
+    "condition": "hint",
+    "subset": "all",
+    "edits": 16,
+    "count": 6,
+    "exact_sets": 2,
+    "valid": 11,
+    "joint": 2,
+    "cutoff": 1
+  },
+  {
+    "model": "q4",
+    "condition": "hint",
+    "subset": "replacements",
+    "edits": 6,
+    "count": 4,
+    "exact_sets": 0,
+    "valid": 4,
+    "joint": 0,
+    "cutoff": 0
+  },
+  {
+    "model": "q4",
+    "condition": "neutral",
+    "subset": "all",
+    "edits": 16,
+    "count": 5,
+    "exact_sets": 2,
+    "valid": 12,
+    "joint": 2,
+    "cutoff": 2
+  },
+  {
+    "model": "q4",
+    "condition": "neutral",
+    "subset": "replacements",
+    "edits": 6,
+    "count": 3,
+    "exact_sets": 0,
+    "valid": 3,
+    "joint": 0,
+    "cutoff": 2
+  }
+]

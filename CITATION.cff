@@ -5,7 +5,8 @@ type: software
 authors:
   - family-names: Hu
     given-names: Lifan
-version: "0.1.0"
+version: "0.2.0"
+url: "https://anormalm.com/misgraph/"
 repository-code: "https://github.com/Anormalm/misgraph"
 license:
   - MIT

@@ -3,7 +3,7 @@
 import argparse
 import json
 
-from . import __version__, baselines, generate, score, verify
+from . import __version__, baselines, explore, generate, score, verify
 
 
 def prompts(argv):
@@ -21,7 +21,9 @@ def prompts(argv):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", action="version", version=__version__)
-    parser.add_argument("command", choices=["verify", "prompts", "baseline", "score", "generate"])
+    parser.add_argument(
+        "command", choices=["verify", "prompts", "baseline", "score", "generate", "explore"]
+    )
     parser.add_argument("args", nargs=argparse.REMAINDER)
     args = parser.parse_args()
     if args.command == "verify":
@@ -33,6 +35,7 @@ def main():
         "baseline": baselines.main,
         "score": score.main,
         "generate": generate.main,
+        "explore": explore.main,
     }
     commands[args.command](args.args)
 

@@ -6,7 +6,12 @@ import json
 from .score import ROOT, SPLITS, TRACKS, read_rows
 
 
+METHODS = ("zero", "first", "stale", "intermediate", "oracle")
+
+
 def solve(prompt, method):
+    if method not in METHODS:
+        raise ValueError(f"Unknown method {method}")
     if method == "zero":
         return {"answer": 0, "gained": [], "lost": []}
     lines = prompt.splitlines()
@@ -16,9 +21,13 @@ def solve(prompt, method):
     for u, v in deletes:
         after[u].remove(v)
         after[v].remove(u)
-    for u, v in inserts:
-        after[u].add(v)
-        after[v].add(u)
+    # Vary only the graph used to find gains. Losses always use the original.
+    if method == "stale":
+        after = before
+    elif method != "intermediate":
+        for u, v in inserts:
+            after[u].add(v)
+            after[v].add(u)
     if method == "first":
         deletes, inserts = deletes[:1], inserts[:1]
 
@@ -32,7 +41,7 @@ def solve(prompt, method):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("method", choices=("zero", "first", "oracle"))
+    parser.add_argument("method", choices=METHODS)
     parser.add_argument("--split", choices=SPLITS, default="test")
     parser.add_argument("--track", choices=TRACKS, default="unhinted")
     args = parser.parse_args(argv)

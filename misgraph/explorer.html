@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MisGraph · Triangle explorer</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122535;--paper:#f5f6f2;--line:#cfd8d7;--dim:#50656b;--gain:#007364;--loss:#a84330;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Helvetica Neue",Arial,sans-serif}
+main,nav{max-width:1160px;margin:auto;padding:0 32px}
+header{background:#101f30;color:white}
+nav,.row,.filters,.segment,.pillbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav{min-height:70px;justify-content:space-between}
+.brand{color:inherit;text-decoration:none;font-size:25px;letter-spacing:-1px;font-weight:750}
+.mark{color:#7ce2c2;margin-right:6px;font-size:23px}
+.kicker,.meta,small{font:600 12px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+nav small{color:#b5cbd6}
+.filters{margin:24px 0 20px;gap:14px}
+button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #becdcd;border-radius:7px;background:white;padding:8px 12px}
+button:hover,select:hover{border-color:#17776c}
+button:focus-visible,select:focus-visible{outline:3px solid #219bcd;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.filters label{display:grid;gap:5px}
+.filters .kicker,.meta{color:var(--dim)}
+.filters .stepper{margin-left:auto;align-self:flex-end}
+.stepper button{font-size:19px;padding:5px 13px}
+.stepper output{font:14px var(--mono)}
+h1{font-size:clamp(30px,4.4vw,54px);font-weight:650;letter-spacing:-.05em;line-height:1.06;margin:12px 0}
+p{margin:8px 0}
+.intro{margin:26px 0 20px}
+.intro p{color:var(--dim);font-size:17px}
+.boards{display:grid;grid-template-columns:1fr 1fr;background:#122538;color:white;border-radius:15px;overflow:hidden}
+.board{min-width:0;padding:22px 24px 24px;--accent:#ffa58c}
+.board+.board{border-left:1px solid #3e5363;--accent:#71e2c0}
+.board .row{justify-content:space-between}
+.board h2{font-size:23px;margin:0;letter-spacing:-.03em;color:var(--accent)}
+.board .kicker{color:#c7d7e3;text-transform:none;font-size:15px}
+[hidden]{display:none!important}
+#notice{font-size:14px;color:var(--dim);margin-bottom:12px}
+#results strong{overflow-wrap:anywhere}
+canvas{display:block;width:100%;height:235px;margin:6px 0 10px}
+.pillbar{gap:6px}
+.pillbar button{border:1px solid #486176;color:#d0dfeb;background:#1d364b;font:600 14px var(--mono);padding:7px 10px}
+.pillbar button[aria-pressed=true]{color:#102739;background:var(--accent);border-color:var(--accent)}
+.board p{color:#c8d9e4;font-size:14px;margin-top:12px}
+.segments{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:26px 0 10px}
+.segments h2{font-size:24px;letter-spacing:-.035em;margin:0}
+.result{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;background:white;border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+.result strong{font-size:24px;letter-spacing:-.04em;display:block}
+.result small{color:var(--dim)}
+.result p{font-size:14px;color:var(--dim);margin:2px 0}
+.good{color:var(--gain)}.bad{color:var(--loss)}
+table{width:100%;border-collapse:collapse;margin:16px 0 24px}
+td,th{padding:12px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:550;font-size:14px}
+td{font:15px/1.8 var(--mono);word-spacing:6px;overflow-wrap:anywhere}
+td:first-child,th:first-child{width:17%;font:600 15px/1.8 Arial,sans-serif}
+td:not(:first-child){width:41.5%}
+details{padding:12px 0;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 var(--mono);padding:16px;background:#e8edea;border-radius:9px}
+footer{padding:20px 0 36px;color:var(--dim);font-size:14px}
+@media(max-width:760px){
+main,nav{padding:0 16px}.boards{grid-template-columns:1fr}.board+.board{border:0;border-top:1px solid #3e5363}
+canvas{height:185px}.board{padding:17px}.filters{gap:9px}.filters .stepper{margin-left:0}
+.filters select,button{font-size:14px}.result{gap:10px;padding:12px}.result strong{font-size:18px}.result small{font-size:10px}
+td:first-child,th:first-child{width:23%}td{font-size:13px}.intro p{font-size:15px}nav small{font-size:10px}
+}
+</style>
+<header><nav><a class="brand" href="https://anormalm.com/misgraph/" target="_blank" rel="noopener noreferrer" title="Visit MisGraph"><span class="mark">△</span>MisGraph</a><small>Triangle explorer</small></nav></header>
+<main>
+<div class="filters">
+<label><span class="kicker">Collection</span><select id="split"></select></label>
+<label><span class="kicker">Cases</span><select id="filter">
+<option value="all">All graphs</option><option value="zero">Net zero</option><option value="positive">Net gain</option>
+<option value="negative">Net loss</option><option value="overlap">Overlapping edits</option><option value="trap">First edge · count only</option>
+</select></label>
+<label><span class="kicker">Vertex labels</span><select id="label"><option value="1">Original</option><option value="2">Renamed</option></select></label>
+<div class="row stepper"><button id="prev" aria-label="Previous graph">←</button><output id="position"></output><button id="next" aria-label="Next graph">→</button></div>
+</div>
+<div class="intro" aria-live="polite"><div class="meta" id="meta"></div><h1 id="headline"></h1>
+<p id="caption">Choose an edited edge to see its triangles. Each third vertex connects to both endpoints.</p></div>
+<div class="boards">
+<section class="board" id="lost"><div class="row"><h2>Before</h2><span class="kicker"></span></div>
+<canvas role="img"></canvas><div class="pillbar"></div><p></p></section>
+<section class="board" id="gained"><div class="row"><h2>After</h2><span class="kicker"></span></div>
+<canvas role="img"></canvas><div class="pillbar"></div><p></p></section>
+</div>
+<div class="segments"><h2>Check the answer</h2>
+<select aria-label="Method" id="method"><option value="g1">G1-7B · F16</option><option value="astra">GPT-6.2 Astra</option><option value="q4">G1-7B · Q4_K_M</option><option value="first">First edge per direction</option><option value="zero">Always zero</option><option value="stale">Original neighbors</option><option value="intermediate">After deletions only</option><option value="oracle">All edits applied</option></select></div>
+<p id="notice" hidden>Selected pilot errors, separate from the benchmark. Only well-formed model answers appear here. The table compares each answer with an exhaustive check.</p>
+<div id="results" aria-live="polite"></div>
+<details><summary>View the model prompt</summary><pre id="prompt"></pre></details>
+<details><summary>View the exact JSON answer</summary><pre id="gold"></pre></details>
+<footer>Each triangle counts once, even when it contains two edited edges. The diagrams show the selected edge and its common neighbors. The full adjacency list is in the prompt.<br>MisGraph Triangle Updates · Lifan Hu · Benchmark data CC BY 4.0 · <a href="https://anormalm.com/misgraph/" target="_blank" rel="noopener noreferrer">Project website</a></footer>
+</main>
+<script>
+const data = /*DATA*/;
+const el = id => document.getElementById(id);
+const sides = ['lost','gained'];
+let graphs, index, view, selected;
+const signed = n => n > 0 ? '+' + n : String(n);
+function difference(a, b) {
+  const known = new Set(b.map(t => t.join('')));
+  return a.map(t => t.join('')).filter(t => !known.has(t));
+}
+function countsOnly(graph) {
+  const {first, oracle} = graph.views[1].answers;
+  return first.answer === oracle.answer && sides.some(s => difference(oracle[s], first[s]).length);
+}
+function filter() {
+  const rule = {all:()=>true, zero:g=>g.delta===0, positive:g=>g.delta>0, negative:g=>g.delta<0,
+    overlap:g=>g.regime==='overlap', trap:countsOnly};
+  const pilot=el('split').value==='pilot';
+  for(const id of ['filter','label']) el(id).parentElement.hidden=pilot;
+  el('notice').hidden=!pilot;
+  if(pilot){el('filter').value='all';el('label').value='1';}
+  graphs = data[el('split').value].filter(rule[el('filter').value]);
+  index = 0;
+  showGraph();
+}
+function showGraph(keepEdges=false) {
+  const graph = graphs[index];
+  view = graph.views[el('label').value];
+  const gold = view.answers.oracle;
+  const method=el('method');
+  for (const option of method.options) option.hidden=option.disabled=!(option.value in view.answers);
+  if (graph.model) method.value=graph.model;
+  else if (!(method.value in view.answers)) method.value='first';
+  el('caption').textContent=graph.caption||'Choose an edited edge to see its triangles. Each third vertex connects to both endpoints.';
+  el('position').textContent = (index+1)+' / '+graphs.length;
+  el('meta').textContent = graph.id.slice(0,10)+'  ·  '+graph.n+' vertices  ·  '+graph.k+' edited endpoints  ·  '+graph.regime+
+     (graph.model ? (graph.hint?'  ·  hint':'  ·  no hint'):'');
+  el('headline').textContent = gold.lost.length+' lost, '+gold.gained.length+' gained. Net change '+signed(graph.delta)+'.';
+  el('prompt').textContent = view.prompt;
+  el('gold').textContent = JSON.stringify(gold);
+  const edits = view.prompt.split('\n')[2].slice(7,-1).split('. Add ').map(s => s.split(' '));
+  if (!keepEdges) selected = {};
+  sides.forEach((side,i)=>{
+    const board = el(side);
+    const edges = edits[i];
+    const count = j => gold[side].filter(t => [...edges[j]].every(v=>t.includes(v))).length;
+    if (!keepEdges) selected[side] = edges.reduce((best,_,j)=> count(j)>count(best)?j:best,0);
+    if (graph.model) {
+      const omitted = difference(gold[side], view.answers[graph.model][side]);
+      const focus = edges.findIndex(e=>omitted.some(t=>[...e].every(v=>t.includes(v))));
+      if (focus>=0) selected[side]=focus;
+    }
+    const bar = board.querySelector('.pillbar');
+    bar.replaceChildren();
+    edges.forEach((edge,j)=>{
+      const button = document.createElement('button');
+      button.textContent = edge;
+      button.title = count(j)+' triangles';
+      button.onclick = ()=>{selected[side]=j; drawBoard(side);};
+      bar.append(button);
+    });
+    drawBoard(side);
+  });
+  results();
+}
+function drawBoard(side) {
+  const board = el(side);
+  const buttons = [...board.querySelectorAll('button')];
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===selected[side]));
+  const edge = buttons[selected[side]].textContent;
+  const vertices = view.answers.oracle[side].filter(t=>[...edge].every(v=>t.includes(v)))
+    .map(t=>t.find(v=>!edge.includes(v)));
+  board.querySelector('.kicker').textContent = (side==='lost'?'Delete ':'Add ')+edge;
+  const description = vertices.length ? edge+' connects through '+vertices.join(', ')+'.' : edge+' has no common neighbors.';
+  board.querySelector('p').textContent = description;
+  const canvas = board.querySelector('canvas');
+  canvas.setAttribute('aria-label',description);
+  const width = canvas.clientWidth, height = canvas.clientHeight;
+  const scale = window.devicePixelRatio || 1;
+  canvas.width = width*scale; canvas.height = height*scale;
+  const c=canvas.getContext('2d');
+  c.scale(scale,scale);
+  const color = getComputedStyle(board).getPropertyValue('--accent').trim();
+  const cx=width/2,cy=height*(vertices.length === 1 ? .68 : .5);
+  c.fillStyle='#283f52';
+  for (let x=cx%18;x<width;x+=18) for(let y=cy%18;y<height;y+=18) c.fillRect(x,y,1.5,1.5);
+  const topCount = Math.ceil(vertices.length/2);
+  const radius = Math.min(20, width/(2.7*Math.max(2,topCount)),height/10);
+  const span = Math.min(width*.29,height*.61);
+  const ends = [[cx-span,cy],[cx+span,cy]];
+  function node([x,y],label,endpoint) {
+    c.beginPath(); c.arc(x,y,radius,0,2*Math.PI);
+    c.fillStyle=endpoint?color:'#1c3549';c.fill();
+    c.strokeStyle=endpoint?color:'#9cb8cd';c.lineWidth=1.6;c.stroke();
+    c.font='bold '+Math.round(radius*1.06)+'px monospace';
+    c.textAlign='center';c.textBaseline='middle';c.fillStyle=endpoint?'#102538':'white';
+    c.fillText(label,x,y+1);
+  }
+  const positions=vertices.map((_,i)=>{
+    const above=i<topCount;
+    const count=above?topCount:vertices.length-topCount;
+    const offset=above?i:i-topCount;
+    return [cx+(offset-(count-1)/2)*Math.min(80,(width-2*radius-14)/Math.max(1,count-1)),cy+(above?-1:1)*height*(vertices.length === 1 ? .51 : .36)];
+  });
+  positions.forEach(([x,y])=>{
+    c.beginPath();c.moveTo(...ends[0]);c.lineTo(x,y);c.lineTo(...ends[1]);
+    c.fillStyle=color+'1a';c.fill();c.strokeStyle='#92aabe';c.lineWidth=1.9;c.stroke();
+  });
+  c.beginPath();c.moveTo(...ends[0]);c.lineTo(...ends[1]);c.strokeStyle=color;c.lineWidth=4;c.stroke();
+  positions.forEach((p,i)=>node(p,vertices[i],false));
+  ends.forEach((p,i)=>node(p,edge[i],true));
+}
+function results() {
+  const predicted=view.answers[el('method').value], gold=view.answers.oracle;
+  const missing=sides.map(s=>difference(gold[s],predicted[s]));
+  const extra=sides.map(s=>difference(predicted[s],gold[s]));
+  const total=arrays=>arrays[0].length+arrays[1].length;
+  const goodCount=predicted.answer===gold.answer;
+  const exact=goodCount && total(missing)+total(extra)===0;
+  const cell=(label,value,ok)=>'<div><small>'+label+'</small><strong class="'+(ok?'good':'bad')+'">'+value+'</strong></div>';
+  let html='<div class="result">'+cell('Predicted Δ',signed(predicted.answer),goodCount)+
+    cell('Count',goodCount?'Correct':'Wrong',goodCount)+cell('Full answer',exact?'Exact':'Wrong',exact)+'</div>';
+  html+='<table><thead><tr><th></th><th>Lost</th><th>Gained</th></tr></thead><tbody>';
+  for(const [title,arrays] of [['Reported',sides.map(s=>predicted[s].map(t=>t.join('')))],['Missing',missing],['Extra',extra]]){
+    html+='<tr><td>'+title+'</td>'+arrays.map(a=>'<td>'+(a.join(' ')||'—')+'</td>').join('')+'</tr>';
+  }
+  el('results').innerHTML=html+'</tbody></table>';
+}
+for (const split of Object.keys(data)) el('split').add(new Option(split==='pilot'?'Pilot errors':split[0].toUpperCase()+split.slice(1),split));
+el('split').onchange=()=>{el('method').value='first';filter();};
+el('filter').onchange=filter;
+el('prev').onclick=()=>{index=(index+graphs.length-1)%graphs.length;showGraph();};
+el('next').onclick=()=>{index=(index+1)%graphs.length;showGraph();};
+el('label').onchange=()=>showGraph(true);
+el('method').onchange=results;
+window.addEventListener('resize',()=>sides.forEach(drawBoard));
+filter();
+</script>
+</html>
