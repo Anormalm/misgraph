@@ -21,6 +21,7 @@ Repository = "https://github.com/Anormalm/misgraph"
 misgraph = "misgraph.__main__:main"
 
 [tool.setuptools]
+include-package-data = false
 packages = ["misgraph"]
 
 [tool.setuptools.package-data]

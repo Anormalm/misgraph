@@ -14,6 +14,8 @@ This repository adds **Triangle Updates** to MisGraph. We give a model the entir
 
 In this pilot, G1-7B received the method as a hint. Its answer was valid JSON. The arithmetic checked out. **An agent using that answer to update a triangle index would keep a stale entry and leave out its replacement.** GPT-6.2 Astra got both changes right on this prompt.
 
+Across 16 hinted edits, G1 got the count right seven times. **Five of those seven answers still left the index wrong.** Its two complete answers came on edits that changed no triangles.
+
 On a larger update, Astra listed 79 of 80 changes. Every item was real. It missed one gain, `Tck`, so it reported −1 instead of zero. On eight identical retries it found `Tck` every time and once missed a different triangle.
 
 [Replay the model answers](experiments/pilot/) · [See which checks caught the errors](experiments/) · [Download the offline explorer](https://github.com/Anormalm/misgraph/releases/download/v0.2.0/misgraph-explorer.html)
