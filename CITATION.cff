@@ -6,7 +6,7 @@ authors:
   - family-names: Hu
     given-names: Lifan
 version: "0.2.0"
-url: "https://anormalm.com/misgraph/"
+url: "https://misgraph.anormalm.com/"
 repository-code: "https://github.com/Anormalm/misgraph"
 license:
   - MIT

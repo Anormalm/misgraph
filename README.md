@@ -1,92 +1,101 @@
-[![MisGraph — Can an LLM track a changing graph?](docs/misgraph.svg)](https://misgraph.anormalm.com/)
+# MisGraph
 
-<p align="center">
-  <a href="https://misgraph.anormalm.com/"><strong>Website</strong></a> &nbsp;·&nbsp;
-  <a href="https://misgraph.anormalm.com/#leaderboard">Leaderboard</a> &nbsp;·&nbsp;
-  <a href="https://aclanthology.org/2026.groundlm-1.23/">Paper</a> &nbsp;·&nbsp;
-  <a href="https://github.com/Anormalm/misgraph/releases/download/v0.2.0/misgraph-explorer.html"><strong>Download&nbsp;explorer&nbsp;↓</strong></a> &nbsp;·&nbsp;
-  <a href="docs/evaluation.md">Evaluate&nbsp;a&nbsp;model</a>
-</p>
+**We renamed the vertices. Claude Sonnet 5.5’s triangle-counting accuracy fell from 86.5% to 62.5%.**
 
-## We renamed the vertices. Accuracy fell 24 points.
-
-Claude Sonnet 5.5 counted triangles on 96 graphs. Every edge stayed in place. With new vertex names, **32 correct answers became wrong** and 9 wrong answers became correct.
+Every edge stayed in place. On 96 graphs, **32 correct answers became wrong** and 9 wrong answers became correct. All 576 responses across the study returned a number. None hit the token limit.
 
 <a href="https://misgraph.anormalm.com/triangle.html">
   <picture>
     <source media="(max-width: 600px)" srcset="docs/renaming-mobile.svg">
-    <img width="100%" src="docs/renaming.svg" alt="Original labels gave 83 correct counts. Renamed labels gave 60. Of 96 pairs, 51 stayed correct, 32 became wrong, 9 became correct and 4 stayed wrong.">
+    <img width="100%" src="docs/renaming.svg" alt="Of 96 graphs, 51 stayed correct, 32 became wrong, 9 became correct and 4 stayed wrong. Accuracy went from 83 of 96 to 60 of 96.">
   </picture>
 </a>
 
-Accuracy fell from **86.5% to 62.5%** on the first paired comparison. All 576 responses across the full study finished within the token limit. [Study and data](https://misgraph.anormalm.com/triangle.html)
+[Interactive study](https://misgraph.anormalm.com/triangle.html) · [Raw scores](studies/renaming/scores.csv) · [Hugging Face dataset card](huggingface/README.md) · [Evaluate a model](docs/evaluation.md) · [GroundLM paper](https://aclanthology.org/2026.groundlm-1.23/)
 
-## Would you let this answer update a database?
+## One graph, six answers
 
-In a separate pilot, we gave G1-7B the 48-vertex graph in the banner, four edge edits and a hint explaining the method. We asked which triangles changed.
+[Graph r008](studies/renaming/) has **210 triangles**. We asked the same question in six fresh conversations.
+
+| What the model saw | Run 0 | Run 1 | Run 2 |
+| --- | ---: | ---: | ---: |
+| The exact same prompt three times | 210 | 210 | 210 |
+| Three different renamings | **204** | **204** | 210 |
+
+A graph has the same triangles whether a vertex is called `X003` or `X027`. If your agent rebuilds an index and assigns new IDs, can you trust it to reach the same conclusion?
+
+MisGraph tests that question in two ways. First, change the names and check whether the answer holds. Then change the edges and ask the model to name **exactly what changed**.
+
+## Check the result yourself
+
+From the repository root, run this with Python 3.9 or later. It needs no API key, network access or third-party packages.
+
+```sh
+python3 studies/renaming/check.py
+```
+
+The script counts triangles directly from the 96 edge lists, regrades all 576 answers and checks the planned comparison. The first original and first renamed prompts gave **83/96 vs. 60/96**, a drop of **24.0 percentage points** (95% CI 11.5–36.5, exact paired *p* = 0.00043).
+
+<details>
+<summary><strong>Could ordinary variation explain the result?</strong></summary>
+
+Of the 83 graphs answered correctly on the first original prompt, 11 and 12 were missed on the two identical repeats. The three renamings produced 32, 30 and 23 misses on those same 83 graphs.
+
+On 62 graphs, all three original answers were correct. **48 of those 62** had at least one miss across three renamings. This is an exploratory comparison. The planned test uses one pair per graph.
+
+These results cover one model configuration and one family of 32-node graphs. The model had high reasoning enabled and no tools. Renaming preserved the graph, the vocabulary and the order of occurrences, but could disrupt the visible sort order of the identifiers. [Study design and limits](studies/renaming/)
+
+</details>
+
+## Would you write this answer to a database?
+
+In a separate pilot we gave G1-7B F16 a 48-vertex graph, four edge edits and a hint explaining how to find the affected triangles. It returned this update.
 
 ```json
 {"answer": 0, "gained": [], "lost": []}
 ```
 
-The JSON is valid. The count is correct. **An agent applying this answer would keep a stale record and miss its replacement.**
+**The count is right. The index would be wrong.** One triangle disappeared and another took its place.
 
 <details>
-<summary><strong>Reveal the two missed changes</strong></summary>
+<summary><strong>See the missing records</strong></summary>
 
 ![Deleting Wj removed Wjq. Adding MW created HMW. The count stayed at zero.](docs/one-update.svg)
 
-Deleting `Wj` destroyed `Wjq`. Adding `MW` created `HMW`. GPT-6.2 Astra found both on this prompt.
+The old index would still contain `Wjq` and omit `HMW`. GPT-6.2 Astra found both on this prompt. Across 16 hinted edits, G1 got the count right seven times. Five of those seven updates were incomplete.
+
+The pilot used synthetic graphs and different inference budgets. It illustrates a failure mode. It cannot establish a model ranking or a production error rate. [Replay the archived responses](experiments/pilot/) · [Compare validation checks](experiments/)
 
 </details>
 
-G1-7B F16 got the count right on 7 of 16 hinted edits. **Five of those seven answers missed changes.** The two complete answers came on edits that left every triangle intact.
+## Test your model
 
-On a larger update, GPT-6.2 Astra listed **79 of 80** changes. Every triangle it named was genuine. It missed one gain and reported −1 instead of zero. On eight identical retries it recovered that triangle every time, but once missed a different one.
+**Triangle Updates** gives a model a graph and a batch of edits that preserve each vertex’s degree. For a graph to pass, the signed count and both lists of changed triangles must be exact under two labelings. All 96 test graphs with a net change of zero have at least one replacement.
 
-[Replay 384 archived responses](experiments/pilot/) · [See which checks caught the errors](experiments/) · [Explore the graphs offline](https://github.com/Anormalm/misgraph/releases/tag/v0.2.0)
-
-## Try it locally
-
-Run these commands from the repository root with Python 3.9 or later. No API key or third-party packages required.
-
-```sh
-python3 -m examples.check_update
-python3 -m experiments.gallery explorer.html
-```
-
-Open `explorer.html` and switch from G1 to Astra. Advance one case to find Astra’s missing triangle. The explorer includes answer keys.
-
-## Triangle Updates
-
-This repository tests whether a model can identify **every triangle gained and lost** after a batch of edge edits. Each vertex keeps its degree. A graph passes only when the count and both complete lists are correct under **both** vertex labelings.
-
-| Split | Graphs | Unhinted prompts | Hinted prompts |
-| :--- | ---: | ---: | ---: |
-| Validation | 72 | 144 | 144 |
-| Test | 288 | 576 | 576 |
+| Split | Graphs | Without a hint | With a hint |
+| --- | ---: | ---: | ---: |
+| Validation | 72 | 144 prompts | 144 prompts |
+| Test | 288 | 576 prompts | 576 prompts |
 
 ```sh
-python3 -m misgraph verify
+python3 -m misgraph prompts --split validation > questions.jsonl
 python3 -m misgraph baseline first > first.jsonl
 python3 -m misgraph score first.jsonl
 ```
 
-The first-edge shortcut gets the count right on 58 test graphs. Only 10 pass. The exact solver passes all 288.
+The first command exports validation questions. The next two run and score a shortcut on the unhinted test split. It gets the count right on 58 graphs, yet only 10 pass. The exact solver passes all 288. The frozen benchmark currently reports algorithmic baselines. The earlier model pilots used separate graphs.
 
-[Evaluate your model →](docs/evaluation.md) · [Protocol](docs/protocol.md) · [Dataset](misgraph/data/) · [Five baselines](experiments/#when-9884-f1-hides-48-failures)
+[Evaluation guide](docs/evaluation.md) · [Protocol](docs/protocol.md) · [Prompts and keys](misgraph/data/) · [Five baselines](experiments/#when-9884-f1-hides-48-failures)
 
-<details>
-<summary><strong>What these results cover</strong></summary>
+## Explore further
 
-The public counting study, archived model pilots and frozen update benchmark use different graphs and protocols. The frozen split currently has algorithm scores only. The database example illustrates a risk on synthetic graphs. We have not measured error rates in production knowledge graphs.
+- **Run the offline explorer.** Run `python3 -m experiments.gallery explorer.html` and open the generated file to step through the edits and archived model answers.
+- **Build the Hugging Face dataset.** [Load eight configurations locally](docs/dataset.md), including 468 GraphQA graphs with repeat, renaming and sorting controls.
+- **Explore six graph tasks.** [Hard v1](https://misgraph.anormalm.com/#leaderboard) covers 120 cases in eight conditions. Check completion rates alongside accuracy. Token cutoffs account for 2,345 of 2,515 scored failures.
+- **Verify the release.** Run `make check` to verify the frozen prompts, regrade the pilots, reproduce the baselines and check the renaming study.
 
-Run `make check` to verify the fixtures, regrade the archived answers and reproduce the [reference scores](docs/reference-results.json).
+## Credit
 
-</details>
+MisGraph by Lifan Hu · [Website](https://misgraph.anormalm.com/) · [Software citation](CITATION.cff) · [MIT code](LICENSE) · [CC BY 4.0 benchmark data](LICENSE-DATA)
 
----
-
-[How to cite](CITATION.cff) · [MIT code](LICENSE) · [CC BY 4.0 benchmark data](LICENSE-DATA) · [v0.2.0 release](https://github.com/Anormalm/misgraph/releases/tag/v0.2.0)
-
-© 2026 Lifan Hu · Triangle Updates v0.1.0
+The [GroundLM 2026 paper](https://aclanthology.org/2026.groundlm-1.23/) introduced the research question. The renaming study and Triangle Updates are later experiments. Please cite the specific study or benchmark version you use.

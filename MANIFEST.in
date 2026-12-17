@@ -5,3 +5,5 @@ recursive-include tests *.py
 include Makefile
 recursive-include experiments *.py *.json *.jsonl *.md
 recursive-include docs *.svg
+recursive-include studies *.py *.json *.csv *.md
+recursive-include huggingface *.py *.md *.json

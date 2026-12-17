@@ -43,4 +43,4 @@ The table counts fully correct Astra responses. The first row covers that 12-gra
 - GPT-6.2 Astra used high reasoning effort in fresh single-question contexts with no inherited conversation or answer key. Three stress trials recorded an outgoing coordination message, marked `coordination`. No graph solver or lookup was used. The primary archive omits supplemental retries and stopped dispatches. Provider seeds and exact reasoning budgets were unavailable.
 - [results.json](results.json) reports the precision pilot. [audit.json](audit.json) records both studies and follow-ups by arm, plus each Astra omission. Use `python3 -m experiments.reproduce` from the repository root to regrade the archive. The replay does not regenerate model completions.
 
-The public [node-renaming study](https://anormalm.com/misgraph/triangle.html) measured static triangle counts on separate graphs. Its scores belong to that study alone.
+The public [node-renaming study](https://misgraph.anormalm.com/triangle.html) measured static triangle counts on separate graphs. Its scores belong to that study alone.

@@ -14,7 +14,7 @@ license-files = ["LICENSE", "LICENSE-DATA"]
 dependencies = []
 
 [project.urls]
-Homepage = "https://anormalm.com/misgraph/"
+Homepage = "https://misgraph.anormalm.com/"
 Repository = "https://github.com/Anormalm/misgraph"
 
 [project.scripts]

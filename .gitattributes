@@ -1,1 +1,3 @@
 * text=auto eol=lf
+studies/renaming/*.json -text whitespace=cr-at-eol
+studies/renaming/*.csv -text whitespace=cr-at-eol
