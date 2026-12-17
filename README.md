@@ -11,7 +11,7 @@ Every edge stayed in place. On 96 graphs, **32 correct answers became wrong** an
   </picture>
 </a>
 
-[Interactive study](https://misgraph.anormalm.com/triangle.html) · [Raw scores](studies/renaming/scores.csv) · [Hugging Face dataset card](huggingface/README.md) · [Evaluate a model](docs/evaluation.md) · [GroundLM paper](https://aclanthology.org/2026.groundlm-1.23/)
+[Interactive study](https://misgraph.anormalm.com/triangle.html) · [Raw scores](studies/renaming/scores.csv) · [Hugging Face dataset](https://huggingface.co/datasets/Anormalm/misgraph) · [Evaluate a model](docs/evaluation.md) · [GroundLM paper](https://aclanthology.org/2026.groundlm-1.23/)
 
 ## One graph, six answers
 
@@ -25,6 +25,20 @@ Every edge stayed in place. On 96 graphs, **32 correct answers became wrong** an
 A graph has the same triangles whether a vertex is called `X003` or `X027`. If your agent rebuilds an index and assigns new IDs, can you trust it to reach the same conclusion?
 
 MisGraph tests that question in two ways. First, change the names and check whether the answer holds. Then change the edges and ask the model to name **exactly what changed**.
+
+## Load the data
+
+With [Hugging Face Datasets](https://huggingface.co/docs/datasets/installation) installed, load one row per graph. Each row contains the exact count and all six model answers.
+
+```python
+from datasets import load_dataset
+
+graphs = load_dataset("Anormalm/misgraph", "renaming", split="test")
+print(sum(g["original_0"] == g["exact_answer"] for g in graphs))  # 83
+print(sum(g["neutral_0"] == g["exact_answer"] for g in graphs))   # 60
+```
+
+[All configurations and splits](huggingface/README.md)
 
 ## Check the result yourself
 
@@ -90,7 +104,7 @@ The first command exports validation questions. The next two run and score a sho
 ## Explore further
 
 - **Run the offline explorer.** Run `python3 -m experiments.gallery explorer.html` and open the generated file to step through the edits and archived model answers.
-- **Build the Hugging Face dataset.** [Load eight configurations locally](docs/dataset.md), including 468 GraphQA graphs with repeat, renaming and sorting controls.
+- **[Browse the dataset on Hugging Face](https://huggingface.co/datasets/Anormalm/misgraph).** Explore eight configurations, including 468 GraphQA graphs with repeat, renaming and sorting controls. [Rebuild locally](docs/dataset.md).
 - **Explore six graph tasks.** [Hard v1](https://misgraph.anormalm.com/#leaderboard) covers 120 cases in eight conditions. Check completion rates alongside accuracy. Token cutoffs account for 2,345 of 2,515 scored failures.
 - **Verify the release.** Run `make check` to verify the frozen prompts, regrade the pilots, reproduce the baselines and check the renaming study.
 
