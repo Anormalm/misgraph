@@ -11,7 +11,7 @@ Every edge stayed in place. On 96 graphs, **32 correct answers became wrong** an
   </picture>
 </a>
 
-[Interactive study](https://misgraph.anormalm.com/triangle.html) · [Raw scores](studies/renaming/scores.csv) · [Hugging Face dataset](https://huggingface.co/datasets/Anormalm/misgraph) · [Evaluate a model](docs/evaluation.md) · [GroundLM paper](https://aclanthology.org/2026.groundlm-1.23/)
+[Interactive study](https://misgraph.anormalm.com/triangle.html) · [Raw scores](studies/renaming/scores.csv) · [Hugging Face dataset](https://huggingface.co/datasets/Anormalm/misgraph) · [Evaluate a model](docs/evaluation.md) · [GroundLM paper](https://aclanthology.org/2026.groundlm-1.23/) · [arXiv](https://arxiv.org/abs/2612.28303)
 
 ## One graph, six answers
 
