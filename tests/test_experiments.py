@@ -77,7 +77,7 @@ class ReplayTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "explore.html"
             main([str(path)])
-            data = json.loads(path.read_text().split("const data = ", 1)[1].split(";\n", 1)[0])
+            data = json.loads(path.read_text(encoding="utf8").split("const data = ", 1)[1].split(";\n", 1)[0])
             self.assertEqual(list(data), ["validation"])
             self.assertEqual(len(data["validation"]), 72)
             self.assertTrue(all(set(f["views"]) == {"1", "2"} for f in data["validation"]))

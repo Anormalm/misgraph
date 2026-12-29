@@ -22,9 +22,22 @@ def unique(pairs):
     return obj
 
 
+def iter_rows(path):
+    with path.open("rb") as stream:
+        for number, line in enumerate(stream, 1):
+            try:
+                row = json.loads(
+                    line.rstrip(b"\r\n").decode("utf8"), object_pairs_hook=unique, parse_constant=reject_constant
+                )
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"{path}:{number}: {exc.msg} (column {exc.colno})") from exc
+            except (ValueError, RecursionError) as exc:
+                raise ValueError(f"{path}:{number}: {exc}") from exc
+            yield number, row
+
+
 def read_rows(path):
-    with path.open(encoding="utf8") as f:
-        return [json.loads(line, object_pairs_hook=unique) for line in f]
+    return [row for _, row in iter_rows(path)]
 
 
 def parse_final(text):
@@ -46,16 +59,19 @@ def reject_constant(value):
 
 def predictions(path, keys):
     result = {}
-    for row in read_rows(path):
+    for number, row in iter_rows(path):
+        location = f"{path}:{number}: "
         if not isinstance(row, dict) or not isinstance(row.get("id"), str):
-            raise TypeError("Each prediction must be a JSON object with a string id.")
+            raise TypeError(location + "Each prediction must be a JSON object with a string id.")
         pid = row["id"]
-        if pid not in keys or pid in result:
-            raise ValueError("Unknown, duplicate, or out-of-track prediction id: " + str(pid))
+        if pid in result:
+            raise ValueError(f"{location}duplicate prediction id: {pid}")
+        if pid not in keys:
+            raise ValueError(location + "Unknown or out-of-track prediction id: " + pid)
         if row.get("finish") not in ("stop", "length", "error") or not isinstance(
             row.get("text"), str
         ):
-            raise ValueError("Each prediction needs text and finish (stop, length, or error).")
+            raise ValueError(location + "Each prediction needs text and finish (stop, length, or error).")
         result[pid] = row
     return result
 

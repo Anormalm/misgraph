@@ -42,7 +42,7 @@ python3 -m misgraph baseline zero > runs/zero.jsonl
 python3 -m misgraph score runs/oracle.jsonl --compare runs/zero.jsonl
 ```
 
-The paired difference is the first model's graph pass rate minus the second's. The example gives 1.0, or 100 percentage points. A missing prediction earns zero. Duplicate IDs, unknown IDs and IDs from another split or track reject the submission.
+The paired difference is the first model's graph pass rate minus the second's. The example gives 1.0, or 100 percentage points. A missing prediction earns zero. Duplicate IDs, unknown IDs and IDs from another split or track reject the submission. For either predictions file, the scorer identifies the first invalid record by file path and one-based line number. Malformed model answers inside the `text` string still count as grading failures.
 
 ## 4. Report results
 

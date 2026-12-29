@@ -112,6 +112,28 @@ class IntegrationTests(unittest.TestCase):
             path.write_text(baseline[0] * 2)
             self.assertIn("duplicate", cli("score", path).stderr)
 
+    def test_prediction_file_errors_locate_the_first_bad_record(self):
+        key = next(r for r in score.read_rows(score.ROOT / "data/validation-keys.jsonl")
+                   if r["track"] == "unhinted")
+        valid = json.dumps({"id": key["id"], "finish": "stop", "text": "not JSON"})
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "comparison.jsonl"
+            first = Path(directory) / "first.jsonl"
+            first.write_text(valid)
+            for bad, message in [
+                ("{", "column 2"), (valid, "duplicate prediction id"),
+                ('{"id":"x","id":"y"}', "Duplicate JSON field"),
+                ("[]", "string id"), ('{"id":"other"}', "out-of-track"),
+                ('{"id":NaN}', "Invalid JSON number"),
+            ]:
+                with self.subTest(bad=bad):
+                    path.write_text(valid + "\n" + bad + "\n{")
+                    result = cli("score", first, "--split", "validation", "--compare", path)
+                    self.assertEqual(result.returncode, 2)
+                    self.assertIn(f"{path}:2:", result.stderr)
+                    self.assertIn(message, result.stderr)
+                    self.assertEqual(result.stdout, "")
+
     def test_consistency_with_wrong_and_missing_predictions(self):
         keys = {
             r["id"]: r
